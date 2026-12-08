@@ -1086,7 +1086,7 @@ dialog.project-dialog::backdrop {
   top: var(--stage-top, 100vh);
   width: 100%;
   height: 780vh;
-  background: linear-gradient(180deg, transparent 0%, var(--dark-bg) 260px, var(--dark-bg) 100%);
+  background: linear-gradient(180deg, transparent 0%, var(--dark-bg) 120px, var(--dark-bg) 100%);
 }
 .lab-canvas canvas { position: relative; }
 .signal-intro {
