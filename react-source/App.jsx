@@ -10,8 +10,8 @@ const WORKS = [
     name: 'WeldGuard',
     category: 'INDUSTRIAL IOT · COMPUTER VISION',
     desc: 'Deteksi APD (helm & sarung tangan) real-time dengan kamera dan kendali relay otomatis melalui ESP32.',
-    cta: 'Tonton demonstrasi',
-    url: 'https://youtu.be/vaSmvxb3h44',
+    cta: 'Lihat repositori',
+    url: 'https://github.com/FadliSutaji/WeldGuard',
     sim: ['APD tidak lengkap', 'APD lengkap', 'Relay nonaktif', 'Relay aktif']
   },
   {
