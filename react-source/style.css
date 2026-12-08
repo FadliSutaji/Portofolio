@@ -52,6 +52,10 @@ body {
   color: var(--ink);
 }
 
+.site.in-dark-section {
+  background: #121318;
+}
+
 a, button {
   color: inherit;
   font-family: inherit;

@@ -398,7 +398,7 @@ function App() {
   };
 
   return (
-    <div className={`site ${night ? 'night' : ''}`}>
+    <div className={`site ${night ? 'night' : ''} ${overDark ? 'in-dark-section' : ''}`}>
       {/* Preloader */}
       <div className={`preloader ${ready ? 'done' : ''}`} aria-hidden={ready}>
         <div className="preloader-grid" />
