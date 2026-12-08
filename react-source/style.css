@@ -810,18 +810,6 @@ button {
   color: var(--dark-ink);
 }
 
-.motion-track::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 220px;
-  background: linear-gradient(180deg, var(--bg) 0%, transparent 100%);
-  pointer-events: none;
-  z-index: 1;
-}
-
 .motion-sticky {
   position: sticky;
   top: 0;
