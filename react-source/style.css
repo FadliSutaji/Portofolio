@@ -38,7 +38,7 @@ body {
   position: relative;
   min-height: 100vh;
   isolation: isolate;
-  transition: background-color 0.45s ease, color 0.45s ease;
+  transition: background-color 0.9s ease, color 0.6s ease;
 }
 
 .site.night {
@@ -819,6 +819,8 @@ button {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 160px);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 160px);
 }
 
 .motion-top {
