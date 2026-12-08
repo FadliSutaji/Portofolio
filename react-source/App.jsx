@@ -555,7 +555,7 @@ function App() {
               <button
                 key={w.id}
                 className="work-card"
-                onClick={() => openProject(i)}
+                onClick={() => window.open(w.url, '_blank', 'noopener,noreferrer')}
                 onPointerMove={(e) => {
                   const thumb = e.currentTarget.querySelector('.work-thumb');
                   const lens = e.currentTarget.querySelector('.work-lens');
