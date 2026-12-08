@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import './style.css';
 
 const WORKS = [
   {
@@ -152,40 +153,34 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
     let dead = false;
     let raf = 0;
 
-    const modelEl = document.querySelector('#model-data');
-    if (modelEl && modelEl.textContent) {
-      const bytes = Uint8Array.from(atob(modelEl.textContent), (c) => c.charCodeAt(0));
-      new GLTFLoader().parse(
-        bytes.buffer,
-        '',
-        (g) => {
-          if (dead) return;
-          root = g.scene;
-          scene.add(root);
-          assembledAt = performance.now();
-          root.traverse((o) => {
-            if (!o.isMesh) return;
-            o.castShadow = o.receiveShadow = true;
-            const n = parts.length;
-            const angle = n * 2.39996;
-            const isShell = o.name.startsWith('Room_');
-            parts.push({
-              o,
-              isShell,
-              base: o.position.clone(),
-              size: o.scale.clone(),
-              rot: o.rotation.clone(),
-              shift: new T.Vector3(Math.cos(angle) * (isShell ? 2.5 : 7 + (n % 5)), isShell ? -1 : 1.5 + (n % 4), Math.sin(angle) * (isShell ? 2.5 : 7))
-            });
-            if (o.material?.name === 'Relay LED') ledRef.current = o.material;
+    new GLTFLoader().load(
+      './assets/Atelier-IoT.glb',
+      (g) => {
+        if (dead) return;
+        root = g.scene;
+        scene.add(root);
+        assembledAt = performance.now();
+        root.traverse((o) => {
+          if (!o.isMesh) return;
+          o.castShadow = o.receiveShadow = true;
+          const n = parts.length;
+          const angle = n * 2.39996;
+          const isShell = o.name.startsWith('Room_');
+          parts.push({
+            o,
+            isShell,
+            base: o.position.clone(),
+            size: o.scale.clone(),
+            rot: o.rotation.clone(),
+            shift: new T.Vector3(Math.cos(angle) * (isShell ? 2.5 : 7 + (n % 5)), isShell ? -1 : 1.5 + (n % 4), Math.sin(angle) * (isShell ? 2.5 : 7))
           });
-          onReady();
-        },
-        () => onReady()
-      );
-    } else {
-      onReady();
-    }
+          if (o.material?.name === 'Relay LED') ledRef.current = o.material;
+        });
+        onReady();
+      },
+      undefined,
+      () => onReady()
+    );
 
     const resize = () => {
       renderer.setSize(window.innerWidth, window.innerHeight);
