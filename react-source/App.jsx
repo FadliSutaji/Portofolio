@@ -57,8 +57,8 @@ function useScrollPosition() {
       const target = window.scrollY;
       const distance = target - state.position;
       const elapsed = Math.min(48, Math.max(0, time - state.time));
-      const step = distance * (1 - Math.exp(-elapsed / 320));
-      const maxStep = window.innerHeight * 3.5 * elapsed / 1000;
+      const step = distance * (1 - Math.exp(-elapsed / 560));
+      const maxStep = window.innerHeight * 2.0 * elapsed / 1000;
       state.position = immediate || Math.abs(distance) < .3
         ? target
         : state.position + Math.max(-maxStep, Math.min(maxStep, step));

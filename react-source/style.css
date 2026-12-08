@@ -409,7 +409,7 @@ button {
 .hero {
   position: relative;
   z-index: 2;
-  height: 215svh;
+  height: 250svh;
 }
 
 .hero-sticky {
@@ -800,7 +800,7 @@ button {
 .motion-track {
   position: relative;
   z-index: 2;
-  height: 690vh;
+  height: 780vh;
   background: transparent;
   color: var(--dark-ink);
 }
