@@ -598,8 +598,8 @@ button {
 .works {
   position: relative;
   z-index: 2;
-  padding: 12vh 4.5vw 22vh;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 77%, transparent) 0%, color-mix(in srgb, var(--bg) 77%, transparent) 75%, #121318 100%);
+  padding: 12vh 4.5vw 14vh;
+  background: color-mix(in srgb, var(--bg) 77%, transparent);
 }
 
 .works-header {
