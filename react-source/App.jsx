@@ -232,17 +232,11 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
         o.rotation.set(rot.x + spread * shift.z * 0.06, rot.y + spread * shift.x * 0.08, rot.z + spread * Math.sin(orbit + shift.z) * .25);
       }
 
-      if (nightRef.current || inMotion) {
-        hemi.intensity = 1.1;
-        sun.color.setHex(0x93c5fd);
-        sun.intensity = 1.9;
-      } else {
-        hemi.intensity = 2.2;
-        sun.color.setHex(0xfff1d6);
-        const daylight = reduced.matches ? 0 : clamp(y);
-
-        sun.intensity = 2.15 + daylight * 1.25;
-      }
+      const darkMix = nightRef.current ? 1 : enter;
+      const daylight = reduced.matches ? 0 : clamp(y);
+      hemi.intensity = 2.2 + (1.1 - 2.2) * darkMix;
+      sun.color.setHex(0xfff1d6).lerp(new T.Color(0x93c5fd), darkMix);
+      sun.intensity = (2.15 + daylight * 1.25) * (1 - darkMix) + 1.9 * darkMix;
 
       lightOffset.lerp(pointer, 0.12);
       const follow = reduced.matches ? 0 : 1 - clamp(y);
