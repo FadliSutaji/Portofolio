@@ -498,8 +498,7 @@ button {
   position: relative;
   z-index: 2;
   padding: 14vh 4.5vw;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(2px);
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 86%, transparent) 180px);
 }
 
 .thinking-heading {
@@ -599,8 +598,8 @@ button {
 .works {
   position: relative;
   z-index: 2;
-  padding: 12vh 4.5vw 14vh;
-  background: color-mix(in srgb, var(--bg) 77%, transparent);
+  padding: 12vh 4.5vw 22vh;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 77%, transparent) 0%, color-mix(in srgb, var(--bg) 77%, transparent) 80%, rgba(18, 19, 24, 0.96) 100%);
 }
 
 .works-header {
@@ -1127,7 +1126,7 @@ dialog.project-dialog::backdrop {
   opacity: calc(1 - var(--release, 0));
   transform: translate(calc(var(--release, 0) * var(--dx)), calc(var(--release, 0) * var(--dy))) rotate(calc(var(--release, 0) * var(--turn)));
 }
-.contact-footer { background: linear-gradient(180deg, transparent 0%, rgba(11, 12, 16, 0.72) 35%, #0b0c10 100%); }
+.contact-footer { background: linear-gradient(180deg, transparent 0%, transparent 45%, rgba(11, 12, 16, 0.88) 100%); }
 .lab-canvas::before { height: calc(690vh + 150vh); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
