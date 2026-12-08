@@ -56,6 +56,10 @@ body {
   background: #121318;
 }
 
+.site.in-dark-section .sunbeam {
+  opacity: 0;
+}
+
 a, button {
   color: inherit;
   font-family: inherit;
