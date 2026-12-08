@@ -1042,6 +1042,21 @@ dialog.project-dialog::backdrop {
   font-weight: 500;
 }
 
+@media (max-width: 1024px) {
+  .ri-header {
+    height: 78px;
+  }
+  .thinking-grid {
+    gap: 36px 4vw;
+  }
+  .work-grid {
+    gap: 5vh 3vw;
+  }
+  .motion-stage {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 760px) {
   .connect-link {
     display: none;
@@ -1112,7 +1127,7 @@ dialog.project-dialog::backdrop {
   opacity: calc(1 - var(--release, 0));
   transform: translate(calc(var(--release, 0) * var(--dx)), calc(var(--release, 0) * var(--dy))) rotate(calc(var(--release, 0) * var(--turn)));
 }
-.contact-footer { background: radial-gradient(ellipse at center, rgba(14,16,24,.92) 8%, rgba(14,16,24,.46) 72%); }
+.contact-footer { background: linear-gradient(180deg, rgba(14, 16, 24, 0.92) 0%, #0b0c10 55%); }
 .lab-canvas::before { height: calc(690vh + 150vh); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
