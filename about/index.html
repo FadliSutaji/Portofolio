@@ -304,7 +304,18 @@
     .chapter-btn.active {
       opacity: 1;
       transform: translateX(10px);
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
     }
+
+    #about-3d {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+    .ab-hero, .stage-track, .details-wrap, .contact-footer { position: relative; z-index: 2; }
 
     .chapter-num {
       font-size: 0.78rem;
@@ -468,6 +479,7 @@
   </style>
 </head>
 <body>
+  <canvas id="about-3d" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="ri-header">
@@ -654,8 +666,8 @@
       {
         index: '03 / 04 — KEAHLIAN',
         title: 'Teknologi yang digunakan.',
-        body: 'Mencakup lima bidang utama: Jaringan (MikroTik, Cisco, BGP, OSPF), Sistem & Cloud (Linux, Docker, K3s, Nginx), IoT & Hardware (ESP32, MQTT), Pemrograman, serta Tools.',
-        pills: ['MikroTik & Cisco', 'Docker & K3s', 'ESP32 & FastAPI']
+        body: 'Jaringan (MikroTik, Cisco, BGP, OSPF, VLAN, Failover) · Sistem & Cloud (Linux, K3s, Docker, Nginx) · IoT & Hardware (ESP32, Arduino, RFID, MQTT, WebSockets) · Pemrograman (Python, C/C++, JS, FastAPI, YOLOv8, MySQL) · Tools (Winbox, Packet Tracer, Git).',
+        pills: ['Jaringan', 'Sistem & Cloud', 'IoT & Hardware', 'Pemrograman', 'Tools']
       },
       {
         index: '04 / 04 — KREDENSIAL',
@@ -723,6 +735,64 @@
         }
       }
     }, { passive: true });
+  </script>
+  <script type="module">
+    import * as THREE from 'https://esm.sh/three@0.170.0';
+    import { GLTFLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+
+    const canvas = document.getElementById('about-3d');
+    if (canvas) {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 150);
+      camera.position.set(10, 9, 16);
+      camera.lookAt(0, 1.2, 0);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 2.0));
+      const sun = new THREE.DirectionalLight(0xfff1d6, 2.4);
+      sun.position.set(-6, 12, 8);
+      scene.add(sun);
+
+      let root = null;
+      const parts = [];
+      new GLTFLoader().load('../assets/Atelier-IoT.glb', (g) => {
+        root = g.scene;
+        scene.add(root);
+        root.traverse((o) => {
+          if (!o.isMesh) return;
+          const n = parts.length;
+          const a = n * 2.39996;
+          parts.push({
+            o,
+            base: o.position.clone(),
+            shift: new THREE.Vector3(Math.cos(a) * (4 + (n % 5)), 1 + (n % 3), Math.sin(a) * 4)
+          });
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+      });
+
+      const draw = (t) => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const p = Math.min(1, Math.max(0, window.scrollY / max));
+        for (const { o, base, shift } of parts) {
+          o.position.copy(base).addScaledVector(shift, p * 0.85);
+        }
+        if (root) {
+          root.rotation.y = t * 0.00018 + p * 0.9;
+        }
+        renderer.render(scene, camera);
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    }
   </script>
 </body>
 </html>
