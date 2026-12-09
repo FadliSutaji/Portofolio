@@ -1,0 +1,27 @@
+.profile-section { position: relative; z-index: 2; min-height: 285svh; color: var(--ink); }
+.profile-sticky { position: sticky; top: 0; min-height: 100svh; padding: clamp(92px,13vh,150px) 4.5vw 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.profile-meta { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.profile-meta h2, .profile-meta span { margin: 0; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.profile-meta span { color: var(--accent); }
+.profile-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 5vw; align-items: center; }
+.profile-visual { position: relative; min-height: 330px; display: flex; align-items: end; }
+.profile-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .38; mix-blend-mode: multiply; }
+.site.night .profile-visual img { mix-blend-mode: screen; }
+.lab-canvas.has-building ~ main .profile-visual img { display: none; }
+.profile-visual h3 { position: relative; margin: 0; padding-bottom: 12px; font-size: clamp(2.65rem,7.7vw,9.25rem); letter-spacing: -.075em; line-height: .95; text-shadow: 0 0 24px var(--bg), 0 0 9px var(--bg); animation: profile-fade .4s ease-out; }
+.profile-content { min-width: 0; background: color-mix(in srgb, var(--bg), transparent 8%); }
+.profile-rows { margin: 0; animation: profile-fade .4s ease-out; }
+.profile-rows > div { border-top: 1px solid var(--line); padding: clamp(10px,2vh,20px) 0; }
+.profile-rows dt { font-size: clamp(1rem,2vw,1.5rem); font-weight: 650; }
+.profile-rows dd { margin: 3px 0 0; color: var(--muted); }
+.profile-more { color: var(--accent); display: inline-block; padding-block: 8px; font-weight: 650; text-decoration: underline; }
+.profile-controls { display: flex; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
+.profile-controls button { padding: 4px 0; color: var(--muted); }
+.profile-controls button[aria-pressed=true] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+@keyframes profile-fade { from { opacity: .15; transform: translateY(10px); } to { opacity: 1; } }
+@media (max-width: 760px) {
+  .profile-grid { grid-template-columns: 1fr; gap: 16px; }
+  .profile-sticky { padding-top: 82px; gap: 14px; }
+  .profile-visual { min-height: clamp(100px,23svh,230px); }
+}
+@media (prefers-reduced-motion: reduce) { .profile-rows, .profile-visual h3 { animation: none; } }

@@ -1,7 +1,8 @@
+import ProfileSlides, { aboutHref } from './ProfileSlides.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as T from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { loadBuilding } from './load-building.js';
 import './style.css';
 
 const WORKS = [
@@ -153,11 +154,11 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
     let dead = false;
     let raf = 0;
 
-    new GLTFLoader().load(
-      './assets/Atelier-IoT.glb',
+    loadBuilding(
       (g) => {
         if (dead) return;
         root = g.scene;
+        host.classList.add("has-building");
         scene.add(root);
         assembledAt = performance.now();
         root.traverse((o) => {
@@ -178,7 +179,6 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
         });
         onReady();
       },
-      undefined,
       () => onReady()
     );
 
@@ -196,6 +196,7 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
       pointer.set(2 * event.clientX / innerWidth - 1, 1 - 2 * event.clientY / innerHeight);
     };
     window.addEventListener('pointermove', followLight, { passive: true });
+    const profile = document.querySelector('#profil');
     const footer = document.querySelector('#contact');
     const title = document.querySelector('.motion-contact');
     const orbitPoint = new T.Vector3();
@@ -211,10 +212,15 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
       const inMotion = motionTop < 0.6;
       const progress = clamp(-motionTop / Math.max(0.1, motionEl.offsetHeight / h - 1));
       const approachTop = (document.querySelector('#approach').getBoundingClientRect().top + lag) / h;
-      const fall = clamp((0.9 - approachTop) / 1.5) * (1 - enter);
+      const profileRect = profile.getBoundingClientRect();
+      const profileTop = (profileRect.top + lag) / h;
+      const profileBlend = easeScroll(1 - profileTop) * easeScroll((profileRect.bottom + lag) / h);
+      const profileProgress = clamp(-profileTop / Math.max(1, profile.offsetHeight / h - 1));
+      const fall = clamp((0.9 - approachTop) / 1.5) * (1 - enter) * (1 - profileBlend);
       const finale = easeScroll((progress - 0.65) / 0.32);
       const opening = clamp((y - 0.15) / 1.4);
       let spread = opening * (1-enter) + enter * (1.15 * easeScroll((progress - 0.25) / 0.24) + finale * 0.55);
+      spread += (.63 + .38 * profileProgress - spread) * profileBlend;
       const release = easeScroll((1 - (footer.getBoundingClientRect().top + lag) / h) / .9);
       title.style.setProperty('--release', reduced.matches ? 0 : release);
       renderer.domElement.style.opacity = String(Math.max(1 - easeScroll((progress - .80) / .17), .85 * release));
@@ -245,11 +251,16 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
       const dist = mobile ? Math.max(20 + 4*enter, (11 + 3*enter) / camera.aspect) : 13 + 4*enter;
       camera.position.set(8 + spread * 3, 9.5 + spread * 1.2, dist);
       camera.lookAt(0, 1.2 + .3*enter, 0);
+      camera.updateMatrixWorld();
+      const screenUp = orbitPoint.set(0, 1, 0).applyQuaternion(camera.quaternion);
+      camera.position.addScaledVector(screenUp, profileBlend * (mobile ? -3.7 : -.7));
+      const screenRight = orbitPoint.set(1, 0, 0).applyQuaternion(camera.quaternion);
+      camera.position.addScaledVector(screenRight, profileBlend * (mobile ? 0 : 5.5));
 
       if (root) {
         const enter = clamp((0.9 - motionTop) / 0.9);
-        root.scale.setScalar(1 - 0.32 * enter);
-        root.rotation.y = reduced.matches ? .35 * enter : .24 * Math.sin(orbit) + y * .36 + finale * Math.PI * 1.65;
+        root.scale.setScalar(1 - 0.32 * enter - .18 * profileBlend);
+        root.rotation.y = reduced.matches ? .35 * enter : .24 * Math.sin(orbit) + y * .36 + finale * Math.PI * 1.65 + profileBlend * (profileProgress * 4.5 + Math.sin(orbit * 1.8) * .5);
       }
       if (root) {
         camera.updateMatrixWorld();
@@ -452,7 +463,7 @@ function App() {
               <a href="#home" className="menu-item" onClick={() => setMenuOpen(false)}>
                 <span><span className="menu-num">01</span>Intro</span><span>↗</span>
               </a>
-              <a href="#approach" className="menu-item" onClick={() => setMenuOpen(false)}>
+              <a href={aboutHref} className="menu-item" onClick={() => setMenuOpen(false)}>
                 <span><span className="menu-num">02</span>Approach</span><span>↗</span>
               </a>
               <a href="#works" className="menu-item" onClick={() => setMenuOpen(false)}>
@@ -519,7 +530,7 @@ function App() {
                 <span className="pill-tag">CLOUD &amp; BACKEND</span>
                 <span className="pill-tag">COMPUTER VISION</span>
               </div>
-              <a href="#works" className="approach-cta">
+              <a href={aboutHref} className="approach-cta">
                 <span>ABOUT MY APPROACH</span>
                 <span>→</span>
               </a>
@@ -528,6 +539,7 @@ function App() {
         </section>
 
         {/* 3. Selected Work */}
+        <ProfileSlides />
         <section id="works" className="works">
           <div className="works-header">
             <h2 className="works-title">
