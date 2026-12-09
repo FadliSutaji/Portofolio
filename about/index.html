@@ -363,6 +363,61 @@
     }
     .contact-cta:hover { background: #3b82f6; color: #fff; }
 
+    /* Motion & Scroll Reveal (rikoutaku.work style) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 50;
+      transition: width 0.08s linear;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal="rise"] {
+      transform: translateY(44px);
+    }
+
+    [data-reveal].is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-card, .edu-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .skill-card:hover, .edu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .credentials li {
+      transition: background-color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    .credentials li:hover {
+      padding-left: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .skill-card, .edu-card, .credentials li {
+        transition: none;
+      }
+    }
+
     @media (max-width: 900px) {
       .header-nav { display: none; }
       .chapter { grid-template-columns: 1fr; }
@@ -376,6 +431,7 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="ri-header">
     <a href="../index.html" class="brand-link">
       <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -545,6 +601,38 @@
     btn.addEventListener('click', () => {
       document.body.classList.toggle('night');
     });
+
+    // Scroll reveal & parallax
+    const revealEls = document.querySelectorAll('.ab-meta, .ab-name, .chapter-label, .chapter h2, .statement, .muted-copy, .edu-card, .skill-card, .credentials li');
+    revealEls.forEach((el, idx) => {
+      el.setAttribute('data-reveal', el.matches('h1, h2') ? 'rise' : 'fade');
+      el.style.transitionDelay = `${Math.min((idx % 6) * 55, 250)}ms`;
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach((el) => io.observe(el));
+
+    // Parallax on hero name & top progress bar
+    const heroName = document.querySelector('.ab-name');
+    const progBar = document.getElementById('scroll-progress');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progBar && max > 0) {
+        progBar.style.width = `${(window.scrollY / max) * 100}%`;
+      }
+      if (heroName && !reduced.matches) {
+        heroName.style.transform = `translateY(${Math.min(window.scrollY * 0.12, 48)}px)`;
+      }
+    }, { passive: true });
   </script>
 </body>
 </html>
