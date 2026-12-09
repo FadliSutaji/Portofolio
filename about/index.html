@@ -1,57 +1,550 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About — Fadli Sutaji Muidita</title>
-<style>
-:root {color-scheme: light dark; --bg:#eaecf2; --ink:#172237; --muted:#46546b; --line:#cdd6e5; --accent:#184fae}
-@media(prefers-color-scheme:dark){:root{--bg:#121824;--ink:#eef4ff;--muted:#bccae0;--line:#3d4d66;--accent:#a6c6ff}}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Inter,system-ui,sans-serif}
-header,main{max-width:1600px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
-header{display:flex;flex-wrap:wrap;gap:18px;padding-block:24px;border-bottom:1px solid var(--line)}
-a{color:var(--accent);text-underline-offset:.23em} :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-section{padding-block:clamp(32px,7vw,74px);border-bottom:1px solid var(--line);scroll-margin-top:24px}
-h1{margin:0;font-size:clamp(2.5rem,8vw,12rem);line-height:1.04;letter-spacing:-.065em}
-h2{font-size:clamp(1.6rem,4vw,3rem);letter-spacing:-.045em;margin:0 0 20px}
-h3,h4,p{margin:0 0 .35rem} p{color:var(--muted)} .intro p{margin-top:20px;max-width:55ch}
-ul,ol{padding:0;margin:0;list-style:none} .rows li{padding:14px 0;border-top:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-bottom:24px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Fadli Sutaji Muidita</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%278%27%20fill%3D%27%23f7f8fb%27%20stroke%3D%27%2315161b%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2713%27%20cy%3D%2718%27%20r%3D%274%27%20fill%3D%27none%27%20stroke%3D%27%2315161b%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%272.6%27%20fill%3D%27%232563eb%27%2F%3E%3C%2Fsvg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eceef3;
+      --ink: #111216;
+      --muted: #646a78;
+      --surface: #e2e5ed;
+      --card: rgba(255, 255, 255, 0.55);
+      --line: rgba(17, 18, 22, 0.12);
+      --accent: #2563eb;
+      --dark-bg: #121318;
+      --dark-ink: #f4f5f8;
+      --dark-muted: #8c93a3;
+      --dark-line: rgba(244, 245, 248, 0.14);
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+    }
 
-.hero-meta {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:40px;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
-.chapter {display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:24px}
-.chapter-label {color:var(--accent);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
-.statement {font-size:clamp(1.4rem,3.5vw,3.5rem);line-height:1.17;color:var(--ink);letter-spacing:-.035em;max-width:24ch}
-.tags {display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
-.tags li {padding:3px 12px;border:1px solid var(--line);border-radius:30px;font-size:.85rem}
-.credentials {counter-reset:credential}
-.credentials > li {counter-increment:credential;display:grid;grid-template-columns:2.5rem 1fr;gap:4px 12px}
-.credentials > li::before {content:counter(credential,decimal-leading-zero);grid-row:span 3;color:var(--accent);font-size:.8rem}
-@media(max-width:700px){.chapter{grid-template-columns:1fr}.hero-meta{grid-template-columns:1fr 1fr}}
-</style></head><body>
-<header><a href="../index.html">← Portofolio</a><a href="#pendidikan">Pendidikan</a><a href="#keahlian">Keahlian</a><a href="#kredensial">Kredensial</a></header>
-<main>
-<section class="intro"><div class="hero-meta"><span>About</span><span>Network &amp; IoT Engineering</span><span>Yogyakarta, Indonesia</span><span>UGM · D4 TRI</span></div><h1>Fadli Sutaji Muidita</h1></section>
-<section class="chapter"><div class="chapter-label">(01) Perkenalan</div><div><h2>Dari sensor ke server.</h2><p class="statement">Saya mempelajari bagaimana perangkat, jaringan, dan server bekerja sebagai satu sistem.</p><p>Fokus saya mencakup networking, cloud infrastructure, dan Industrial IoT.</p></div></section>
-<section class="chapter" id="pendidikan"><div class="chapter-label">(02) Pendidikan</div><div><h2>Universitas Gadjah Mada</h2><ul class="rows"><li><h3>Agustus 2024–sekarang</h3><p>D4 Teknologi Rekayasa Internet · Sekolah Vokasi</p><p>Jaringan, administrasi sistem, cloud, dan IoT</p></li></ul></div></section>
-<section class="chapter" id="keahlian"><div class="chapter-label">(03) Keahlian</div><div><h2>Teknologi yang saya gunakan.</h2><ul class="rows grid"><li><h3>Jaringan</h3><ul class="tags"><li>Routing &amp; Switching</li><li>TCP/IP</li><li>MikroTik RouterOS</li><li>Cisco IOS</li><li>BGP Multi-AS</li><li>OSPF</li><li>VLAN 802.1Q</li><li>HSRP</li><li>NAT</li><li>EoIP Tunneling</li><li>VPN (PPTP/L2TP)</li><li>DHCP</li><li>DNS</li><li>Firewall Filtering</li><li>Subnetting/VLSM</li><li>Wireshark</li><li>Network Troubleshooting</li></ul><a href="https://github.com/FadliSutaji/it-infra-lab">IT Infrastructure Lab ↗</a></li><li><h3>Sistem &amp; Cloud</h3><ul class="tags"><li>Linux (Ubuntu Server)</li><li>Kubernetes (K3s)</li><li>VPS Deployment</li><li>Docker</li><li>Nginx</li><li>SSH</li><li>Bash Scripting</li><li>System Administration</li><li>Backup &amp; Recovery</li><li>Infrastructure Support</li></ul><a href="https://github.com/FadliSutaji/NetPulse">NetPulse ↗</a></li><li><h3>IoT &amp; Hardware</h3><ul class="tags"><li>ESP32</li><li>Arduino Uno</li><li>RFID (RC522)</li><li>Hardware Relay Interlock</li><li>Sensor Interfacing</li><li>Telemetri Real-Time</li><li>MQTT</li><li>WebSockets</li></ul><a href="https://github.com/FadliSutaji/Weldguard">WeldGuard ↗</a></li><li><h3>Pemrograman &amp; Basis Data</h3><ul class="tags"><li>Python</li><li>C/C++</li><li>JavaScript</li><li>FastAPI</li><li>REST APIs</li><li>YOLOv8 Object Detection</li><li>MySQL</li></ul><a href="https://github.com/FadliSutaji/Weldguard">WeldGuard ↗</a></li><li><h3>Tools &amp; Dokumentasi</h3><ul class="tags"><li>Winbox</li><li>Cisco Packet Tracer</li><li>Visual Studio Code</li><li>Git/GitHub</li><li>Network Documentation</li></ul><a href="https://github.com/FadliSutaji/it-infra-lab">IT Infrastructure Lab ↗</a></li></ul></div></section>
-<section class="chapter" id="kredensial"><div class="chapter-label">(04) Sertifikasi</div><div><h2>Kredensial dan pelatihan.</h2>
-<h3>Sertifikasi</h3><ol class="rows credentials">
-  <li><h4>OCNA – Routing &amp; Switching</h4><p>TP-Link · November 2026</p><a href="https://training.omadanetworks.com/">Portal penerbit ↗</a></li>
-  <li><h4>OCNA – Wireless</h4><p>TP-Link · November 2026</p><a href="https://training.omadanetworks.com/">Portal penerbit ↗</a></li>
-  <li><h4>Certified Network Security Fundamentals (CNSF)</h4><p>Red Team Leaders · November 2026</p><a href="https://courses.redteamleaders.com/exam-completion/ed952644bc81236f">Lihat kredensial ↗</a></li>
-  <li><h4>VIGI VCSA</h4><p>TP-Link</p><a href="https://training.omadanetworks.com/">Portal penerbit ↗</a></li></ol>
-<h3>Pelatihan dan penyelesaian kursus</h3><ol class="rows credentials">
-  <li><h4>Fundamental of Associate Network Administrator – Nasional</h4><p>Digital Talent Scholarship · 11 November 2026</p><a href="https://digitalent.komdigi.go.id/cek-sertifikat">Portal validasi ↗</a></li>
-  <li><h4>HCIA-AI V4.0 Course</h4><p>Huawei ICT Academy · 7 April 2026</p></li>
-  <li><h4>HCIA-Big Data V3.5 Course</h4><p>Huawei ICT Academy · 9 April 2026</p></li>
-  <li><h4>HCIA-Cloud Computing V5.5 Course</h4><p>Huawei ICT Academy · 15 Oktober 2026</p></li>
-  <li><h4>HCIA-Data Center Facility V2.0 Course</h4><p>Huawei ICT Academy · 9 April 2026</p></li></ol>
-<h3>Badge Credly</h3><ol class="rows credentials">
-  <li><h4>English for IT 2</h4><p></p><a href="https://www.credly.com/badges/08078002-e673-4a5b-8abc-ca9371541c71/linked_in_profile">Lihat badge ↗</a></li>
-  <li><h4>Creating Compelling Reports</h4><p></p><a href="https://www.credly.com/badges/dc1e07ed-22e0-4ed5-bfa4-4aff0e7b593c/linked_in_profile">Lihat badge ↗</a></li>
-  <li><h4>CCNA: Introduction to Networks</h4><p></p><a href="https://www.credly.com/badges/65a4cad0-7517-4eb9-892f-0d6623411d9b/linked_in_profile">Lihat badge ↗</a></li>
-  <li><h4>CyberOps Associate</h4><p></p><a href="https://www.credly.com/badges/07f6a955-a8e2-42a5-bfe1-65496db5da3f/linked_in_profile">Lihat badge ↗</a></li>
-  <li><h4>Introduction to IoT</h4><p></p><a href="https://www.credly.com/badges/f1e03bc4-ab78-421e-af87-cb2e07debd93/linked_in_profile">Lihat badge ↗</a></li>
-  <li><h4>Python Essentials 2</h4><p></p><a href="https://www.credly.com/badges/ec13139d-4f9e-4884-b017-a6691c708d07/linked_in_profile">Lihat badge ↗</a></li>
-  <li><h4>English for IT 1</h4><p></p><a href="https://www.credly.com/badges/41261a61-df4f-4294-a323-b8b022c088b1/linked_in_profile">Lihat badge ↗</a></li>
-  <li><h4>Python Essentials 1</h4><p></p><a href="https://www.credly.com/badges/8513c6d0-8640-4f23-a979-283528c01761/linked_in_profile">Lihat badge ↗</a></li></ol>
-</div></section></main></body></html>
+    body.night {
+      --bg: #121318;
+      --ink: #f4f5f8;
+      --muted: #8c93a3;
+      --surface: #1b1d25;
+      --card: rgba(27, 29, 37, 0.72);
+      --line: rgba(244, 245, 248, 0.14);
+      --accent: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.45s ease, color 0.45s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* Header */
+    .ri-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      height: 84px;
+      padding: 0 4.5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .header-nav a:hover { color: var(--accent); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .theme-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .theme-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .back-pill:hover { background: var(--ink); color: var(--bg); }
+
+    /* Main */
+    main {
+      padding: 128px 4.5vw 0;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    .ab-hero {
+      padding-bottom: 10vh;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ab-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ab-name {
+      margin: 0;
+      font-size: clamp(2.8rem, 7.5vw, 7rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+    }
+
+    .ab-name em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    /* Chapters */
+    .chapter {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) 2.6fr;
+      gap: 28px 4vw;
+      padding: 10vh 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 96px;
+    }
+
+    .chapter-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .chapter h2 {
+      margin: 0 0 24px;
+      font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .statement {
+      margin: 0 0 18px;
+      font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      max-width: 28ch;
+    }
+
+    .muted-copy {
+      margin: 0;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    /* Education */
+    .edu-card {
+      padding: 24px 28px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .edu-card h3 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 600; }
+    .edu-card p { margin: 0; color: var(--muted); }
+    .edu-date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .skill-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tags li {
+      padding: 4px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--bg) 60%, transparent);
+    }
+
+    .proj-link {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .proj-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Credentials */
+    .cred-group-title {
+      margin: 36px 0 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .cred-group-title:first-of-type { margin-top: 8px; }
+
+    .credentials {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: credential;
+    }
+
+    .credentials li {
+      counter-increment: credential;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 4px 16px;
+      align-items: center;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .credentials li::before {
+      content: counter(credential, decimal-leading-zero);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .cred-main h4 { margin: 0 0 2px; font-size: 1rem; font-weight: 500; }
+    .cred-main p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    .cred-link {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .cred-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Footer */
+    .contact-footer {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 10vh 4.5vw 40px;
+      margin-top: 8vh;
+      text-align: center;
+    }
+    .contact-headline {
+      margin: 0 0 16px;
+      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+    .contact-headline .dot { color: #3b82f6; }
+    .contact-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111216;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .contact-cta:hover { background: #3b82f6; color: #fff; }
+
+    @media (max-width: 900px) {
+      .header-nav { display: none; }
+      .chapter { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .ab-meta { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .credentials li { grid-template-columns: 28px 1fr; }
+      .cred-link { grid-column: 2; justify-self: start; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ri-header">
+    <a href="../index.html" class="brand-link">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="1.75" />
+        <circle cx="13" cy="18" r="4" stroke="currentColor" stroke-width="1.75" />
+        <circle cx="24" cy="18" r="2.2" fill="#2563eb" />
+      </svg>
+      <span>Fadli<span style="color:var(--accent)">.</span>Lab</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Navigasi halaman">
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#kredensial">Kredensial</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-btn" id="theme-toggle" aria-label="Ganti mode warna">◐</button>
+      <a href="../index.html" class="back-pill">← Portofolio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ab-hero">
+      <div class="ab-meta">
+        <span>(ABOUT)</span>
+        <span>NETWORK &amp; IOT ENGINEERING</span>
+        <span>YOGYAKARTA, INDONESIA</span>
+        <span>UGM · D4 TRI</span>
+      </div>
+      <h1 class="ab-name">Fadli Sutaji <em>Muidita.</em></h1>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-label">(01) Perkenalan</div>
+      <div>
+        <h2>Dari sensor ke server.</h2>
+        <p class="statement">Saya mempelajari bagaimana perangkat, jaringan, dan server bekerja sebagai satu sistem.</p>
+        <p class="muted-copy">Fokus saya mencakup networking, cloud infrastructure, dan Industrial IoT—mulai dari pembacaan sensor di mikrokontroler hingga pemantauan layanan di server produksi.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="pendidikan">
+      <div class="chapter-label">(02) Pendidikan</div>
+      <div>
+        <h2>Universitas Gadjah Mada</h2>
+        <div class="edu-card">
+          <div>
+            <h3>D4 Teknologi Rekayasa Internet</h3>
+            <p>Sekolah Vokasi · Fokus jaringan, administrasi sistem, cloud, dan IoT</p>
+          </div>
+          <span class="edu-date">Agustus 2024 — Sekarang</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="keahlian">
+      <div class="chapter-label">(03) Keahlian</div>
+      <div>
+        <h2>Teknologi yang saya gunakan.</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div>
+              <h3 style="margin-bottom:14px">Jaringan</h3>
+              <ul class="tags">
+                <li>Routing &amp; Switching</li><li>TCP/IP</li><li>MikroTik RouterOS</li><li>Cisco IOS</li>
+                <li>BGP Multi-AS</li><li>OSPF</li><li>VLAN 802.1Q</li><li>HSRP</li><li>NAT</li>
+                <li>EoIP Tunneling</li><li>VPN (PPTP/L2TP)</li><li>DHCP</li><li>DNS</li>
+                <li>Firewall Filtering</li><li>Subnetting/VLSM</li><li>Wireshark</li><li>Network Troubleshooting</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://github.com/FadliSutaji/it-infra-lab" target="_blank" rel="noreferrer">IT Infrastructure Lab ↗</a>
+          </div>
+
+          <div class="skill-card">
+            <div>
+              <h3 style="margin-bottom:14px">Sistem &amp; Cloud</h3>
+              <ul class="tags">
+                <li>Linux (Ubuntu Server)</li><li>Kubernetes (K3s)</li><li>VPS Deployment</li><li>Docker</li>
+                <li>Nginx</li><li>SSH</li><li>Bash Scripting</li><li>System Administration</li>
+                <li>Backup &amp; Recovery</li><li>Infrastructure Support</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://github.com/FadliSutaji/NetPulse" target="_blank" rel="noreferrer">NetPulse ↗</a>
+          </div>
+
+          <div class="skill-card">
+            <div>
+              <h3 style="margin-bottom:14px">IoT &amp; Hardware</h3>
+              <ul class="tags">
+                <li>ESP32</li><li>Arduino Uno</li><li>RFID (RC522)</li><li>Hardware Relay Interlock</li>
+                <li>Sensor Interfacing</li><li>Telemetri Real-Time</li><li>MQTT</li><li>WebSockets</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://github.com/FadliSutaji/Weldguard" target="_blank" rel="noreferrer">WeldGuard ↗</a>
+          </div>
+
+          <div class="skill-card">
+            <div>
+              <h3 style="margin-bottom:14px">Pemrograman &amp; Basis Data</h3>
+              <ul class="tags">
+                <li>Python</li><li>C/C++</li><li>JavaScript</li><li>FastAPI</li>
+                <li>REST APIs</li><li>YOLOv8 Object Detection</li><li>MySQL</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://github.com/FadliSutaji/Weldguard" target="_blank" rel="noreferrer">WeldGuard ↗</a>
+          </div>
+
+          <div class="skill-card" style="grid-column: 1 / -1;">
+            <div>
+              <h3 style="margin-bottom:14px">Tools &amp; Dokumentasi</h3>
+              <ul class="tags">
+                <li>Winbox</li><li>Cisco Packet Tracer</li><li>Visual Studio Code</li><li>Git/GitHub</li><li>Network Documentation</li>
+              </ul>
+            </div>
+            <a class="proj-link" href="https://github.com/FadliSutaji/it-infra-lab" target="_blank" rel="noreferrer">IT Infrastructure Lab ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="kredensial" style="border-bottom:0">
+      <div class="chapter-label">(04) Kredensial</div>
+      <div>
+        <h2>Sertifikasi &amp; pelatihan.</h2>
+
+        <div class="cred-group-title">Sertifikasi</div>
+        <ol class="credentials">
+          <li><div class="cred-main"><h4>OCNA – Routing &amp; Switching</h4><p>TP-Link · November 2026</p></div><a class="cred-link" href="https://training.omadanetworks.com/" target="_blank" rel="noreferrer">Portal penerbit ↗</a></li>
+          <li><div class="cred-main"><h4>OCNA – Wireless</h4><p>TP-Link · November 2026</p></div><a class="cred-link" href="https://training.omadanetworks.com/" target="_blank" rel="noreferrer">Portal penerbit ↗</a></li>
+          <li><div class="cred-main"><h4>Certified Network Security Fundamentals (CNSF)</h4><p>Red Team Leaders · November 2026</p></div><a class="cred-link" href="https://courses.redteamleaders.com/exam-completion/ed952644bc81236f" target="_blank" rel="noreferrer">Lihat kredensial ↗</a></li>
+          <li><div class="cred-main"><h4>VIGI VCSA</h4><p>TP-Link</p></div><a class="cred-link" href="https://training.omadanetworks.com/" target="_blank" rel="noreferrer">Portal penerbit ↗</a></li>
+        </ol>
+
+        <div class="cred-group-title">Pelatihan &amp; Penyelesaian Kursus</div>
+        <ol class="credentials">
+          <li><div class="cred-main"><h4>Fundamental of Associate Network Administrator – Nasional</h4><p>Digital Talent Scholarship · 11 November 2026</p></div><a class="cred-link" href="https://digitalent.komdigi.go.id/cek-sertifikat" target="_blank" rel="noreferrer">Portal validasi ↗</a></li>
+          <li><div class="cred-main"><h4>HCIA-AI V4.0 Course</h4><p>Huawei ICT Academy · 7 April 2026</p></div></li>
+          <li><div class="cred-main"><h4>HCIA-Big Data V3.5 Course</h4><p>Huawei ICT Academy · 9 April 2026</p></div></li>
+          <li><div class="cred-main"><h4>HCIA-Cloud Computing V5.5 Course</h4><p>Huawei ICT Academy · 15 Oktober 2026</p></div></li>
+          <li><div class="cred-main"><h4>HCIA-Data Center Facility V2.0 Course</h4><p>Huawei ICT Academy · 9 April 2026</p></div></li>
+        </ol>
+
+        <div class="cred-group-title">Badge Credly</div>
+        <ol class="credentials">
+          <li><div class="cred-main"><h4>English for IT 2</h4><p>Cisco / Credly</p></div><a class="cred-link" href="https://www.credly.com/badges/08078002-e673-4a5b-8abc-ca9371541c71/linked_in_profile" target="_blank" rel="noreferrer">Lihat badge ↗</a></li>
+          <li><div class="cred-main"><h4>Creating Compelling Reports</h4><p>Cisco / Credly</p></div><a class="cred-link" href="https://www.credly.com/badges/dc1e07ed-22e0-4ed5-bfa4-4aff0e7b593c/linked_in_profile" target="_blank" rel="noreferrer">Lihat badge ↗</a></li>
+          <li><div class="cred-main"><h4>CCNA: Introduction to Networks</h4><p>Cisco / Credly</p></div><a class="cred-link" href="https://www.credly.com/badges/65a4cad0-7517-4eb9-892f-0d6623411d9b/linked_in_profile" target="_blank" rel="noreferrer">Lihat badge ↗</a></li>
+          <li><div class="cred-main"><h4>CyberOps Associate</h4><p>Cisco / Credly</p></div><a class="cred-link" href="https://www.credly.com/badges/07f6a955-a8e2-42a5-bfe1-65496db5da3f/linked_in_profile" target="_blank" rel="noreferrer">Lihat badge ↗</a></li>
+          <li><div class="cred-main"><h4>Introduction to IoT</h4><p>Cisco / Credly</p></div><a class="cred-link" href="https://www.credly.com/badges/f1e03bc4-ab78-421e-af87-cb2e07debd93/linked_in_profile" target="_blank" rel="noreferrer">Lihat badge ↗</a></li>
+          <li><div class="cred-main"><h4>Python Essentials 2</h4><p>Cisco / Credly</p></div><a class="cred-link" href="https://www.credly.com/badges/ec13139d-4f9e-4884-b017-a6691c708d07/linked_in_profile" target="_blank" rel="noreferrer">Lihat badge ↗</a></li>
+          <li><div class="cred-main"><h4>English for IT 1</h4><p>Cisco / Credly</p></div><a class="cred-link" href="https://www.credly.com/badges/41261a61-df4f-4294-a323-b8b022c088b1/linked_in_profile" target="_blank" rel="noreferrer">Lihat badge ↗</a></li>
+          <li><div class="cred-main"><h4>Python Essentials 1</h4><p>Cisco / Credly</p></div><a class="cred-link" href="https://www.credly.com/badges/8513c6d0-8640-4f23-a979-283528c01761/linked_in_profile" target="_blank" rel="noreferrer">Lihat badge ↗</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-footer">
+    <h2 class="contact-headline">Let’s create together<span class="dot">.</span></h2>
+    <p style="color:var(--dark-muted);margin:0">Terbuka untuk kolaborasi riset, magang Network/Cloud Engineering, dan proyek IoT.</p>
+    <a href="https://github.com/FadliSutaji" target="_blank" rel="noreferrer" class="contact-cta">START A CONVERSATION ↗</a>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('night');
+    });
+  </script>
+</body>
+</html>
