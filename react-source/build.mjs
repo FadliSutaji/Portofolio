@@ -1,4 +1,3 @@
-import {buildAbout} from './build-about.mjs';
 import {build} from 'esbuild';
 import {readFile,writeFile} from 'node:fs/promises';
 const folder = new URL('./',import.meta.url);
@@ -22,4 +21,3 @@ const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta n
 await writeFile(new URL('../index.html',folder),html);
 console.log('Built React offline HTML:',Buffer.byteLength(html),'bytes');
 
-await buildAbout();

@@ -1,3 +1,4 @@
+import { createProfileModels } from './profile-models.js';
 import ProfileSlides, { aboutHref } from './ProfileSlides.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -130,6 +131,9 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
 
     const host = mountRef.current;
     const scene = new T.Scene();
+    const profileModels = createProfileModels();
+    for (const model of profileModels) model.visible = false;
+    scene.add(...profileModels);
     const camera = new T.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 180);
     host.appendChild(renderer.domElement);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
@@ -197,6 +201,8 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
     };
     window.addEventListener('pointermove', followLight, { passive: true });
     const profile = document.querySelector('#profil');
+    const profileVisual = profile.querySelector('.profile-visual');
+    const modelPosition = new T.Vector3();
     const footer = document.querySelector('#contact');
     const title = document.querySelector('.motion-contact');
     const orbitPoint = new T.Vector3();
@@ -215,12 +221,17 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
       const profileRect = profile.getBoundingClientRect();
       const profileTop = (profileRect.top + lag) / h;
       const profileBlend = easeScroll(1 - profileTop) * easeScroll((profileRect.bottom + lag) / h);
-      const profileProgress = clamp(-profileTop / Math.max(1, profile.offsetHeight / h - 1));
-      const fall = clamp((0.9 - approachTop) / 1.5) * (1 - enter) * (1 - profileBlend);
+      const profileProgress = clamp(-profileTop / Math.max(1, (profile.offsetHeight - profile.firstElementChild.offsetHeight) / h));
+      const profileExit = easeScroll((.98 - (profileRect.bottom + lag) / h) / .76);
+      const certificationBreak = reduced.matches ? Number(profileExit >= .55)
+        : easeScroll((profileProgress - .87 + profileExit * .46) / .46);
+      const regroup = easeScroll(profileExit / .75) * (1 - easeScroll((profileExit - .75) / .25));
+      const fall = clamp((0.9 - approachTop) / 1.5) * (1 - enter) * (1 - profileBlend) * (1 - regroup);
       const finale = easeScroll((progress - 0.65) / 0.32);
       const opening = clamp((y - 0.15) / 1.4);
       let spread = opening * (1-enter) + enter * (1.15 * easeScroll((progress - 0.25) / 0.24) + finale * 0.55);
       spread += (.63 + .38 * profileProgress - spread) * profileBlend;
+      spread *= 1 - regroup;
       const release = easeScroll((1 - (footer.getBoundingClientRect().top + lag) / h) / .9);
       title.style.setProperty('--release', reduced.matches ? 0 : release);
       renderer.domElement.style.opacity = String(Math.max(1 - easeScroll((progress - .80) / .17), .85 * release));
@@ -257,9 +268,18 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
       const screenRight = orbitPoint.set(1, 0, 0).applyQuaternion(camera.quaternion);
       camera.position.addScaledVector(screenRight, profileBlend * (mobile ? 0 : 5.5));
 
+      camera.updateMatrixWorld();
+      const visual = profileVisual.getBoundingClientRect();
+      const campusBuild = reduced.matches ? 1 : easeScroll((profileProgress + Math.min(0, -profileTop) * .23 + .13) / .34);
+      const activeModel = Math.min(2, Math.floor(profileProgress * 3));
+      modelPosition.set((visual.left + visual.width / 2) * 2 / innerWidth - 1,
+        1 - (visual.top + visual.height * .20) * 2 / h, .986).unproject(camera);
       if (root) {
         const enter = clamp((0.9 - motionTop) / 0.9);
-        root.scale.setScalar(1 - 0.32 * enter - .18 * profileBlend);
+        const handoff = easeScroll((1 - profileTop) * 1.6) * (1 - profileExit);
+        root.visible = handoff < .995;
+        root.scale.setScalar((1 - 0.32 * enter - .18 * profileBlend) * (1 - .94 * handoff));
+        root.position.copy(modelPosition).multiplyScalar(handoff * .65);
         root.rotation.y = reduced.matches ? .35 * enter : .24 * Math.sin(orbit) + y * .36 + finale * Math.PI * 1.65 + profileBlend * (profileProgress * 4.5 + Math.sin(orbit * 1.8) * .5);
       }
       if (root) {
@@ -288,6 +308,33 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
         ledRef.current.emissive.setHex(relay.current ? 0x38ed84 : 0x000000);
       }
 
+      profileModels.forEach((model, index) => {
+        const chapterProgress = profileProgress * 3 - index;
+        const weight = index !== activeModel ? 0 : reduced.matches ? 1
+          : (index === 0 ? 1 : easeScroll(chapterProgress / .16)) * (index === 2 ? 1 : easeScroll((1 - chapterProgress) / .16));
+        const dissolve = index === 2 ? 1 - easeScroll((certificationBreak - .32) / .68) : 1;
+        model.visible = profileBlend > .01 && weight * dissolve > .01;
+        model.position.copy(modelPosition);
+        const size = Math.min(index === 0 ? .83 : 1.02, visual.height / 420, visual.width / 420);
+        model.scale.setScalar(size * weight * profileBlend * dissolve);
+        if (index === 0 && model.visible) {
+          model.children.forEach((part, partIndex) => {
+            const settled = easeScroll((campusBuild - (partIndex % 9) * .045) / .64);
+            part.position.copy(part.userData.home).addScaledVector(part.userData.drift, 1 - settled);
+            part.rotation.z = (1 - settled) * Math.sin(partIndex) * .65;
+            part.scale.copy(part.userData.homeScale).multiplyScalar(.35 + settled * .65);
+          });
+        }
+        if (index === 2 && model.visible) {
+          model.children.forEach((part, partIndex) => {
+            const burst = easeScroll((certificationBreak - (partIndex % 4) * .06) / .8);
+            part.position.copy(part.userData.home).addScaledVector(part.userData.drift, burst);
+            part.rotation.z = part.userData.angle + burst * Math.sin(partIndex * 2.4) * 1.8;
+          });
+        }
+        model.rotation.y = .22 + (reduced.matches ? 0 : Math.sin(orbit * 2 + index) * .28 + profileProgress * .8);
+      });
+
       renderer.render(scene, camera);
       raf = requestAnimationFrame(draw);
     };
@@ -298,6 +345,13 @@ function LabCanvas({ scrollPosition, relay, night, onReady }) {
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', followLight);
       window.removeEventListener('resize', resize);
+      const materials = new Set();
+      for (const model of profileModels) model.traverse(object => {
+        if (!object.isMesh) return;
+        object.geometry.dispose();
+        materials.add(object.material);
+      });
+      for (const material of materials) material.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
