@@ -195,14 +195,44 @@
       font-weight: 500;
       line-height: 1.08;
       letter-spacing: -0.035em;
-      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .stage-body {
       color: var(--muted);
       font-size: 0.96rem;
-      transition: opacity 0.45s ease;
     }
+
+    @keyframes textRise {
+      0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .anim-rise {
+      animation: textRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floating 3D-style architectural accents (rikoutaku.work/about vibe) */
+    .stage-bg-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .geo-piece {
+      position: absolute;
+      border-radius: 6px;
+      opacity: 0.55;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .geo-1 { width: 46px; height: 46px; top: 18%; left: 48%; background: #eab308; transform: rotate(18deg); }
+    .geo-2 { width: 64px; height: 22px; top: 28%; right: 14%; background: var(--surface); border: 1px solid var(--line); transform: rotate(-24deg); }
+    .geo-3 { width: 32px; height: 32px; bottom: 22%; left: 44%; background: var(--accent); transform: rotate(35deg); opacity: 0.35; }
+    .geo-4 { width: 54px; height: 54px; bottom: 16%; right: 24%; border: 3px solid #eab308; background: transparent; transform: rotate(-14deg); }
+
+    .stage-left, .stage-right { position: relative; z-index: 2; }
 
     .stage-pills {
       display: flex;
@@ -434,6 +464,12 @@
   <!-- Sticky Scroll-Driven 4-Chapter Stage -->
   <section class="stage-track" id="stage-track">
     <div class="stage-sticky">
+      <div class="stage-bg-shapes" aria-hidden="true">
+        <div class="geo-piece geo-1" id="geo-1"></div>
+        <div class="geo-piece geo-2" id="geo-2"></div>
+        <div class="geo-piece geo-3" id="geo-3"></div>
+        <div class="geo-piece geo-4" id="geo-4"></div>
+      </div>
       <div class="stage-left">
         <div class="stage-kicker">
           <span id="stage-index">01 / 04 — PERKENALAN</span>
@@ -608,8 +644,23 @@
       idxEl.textContent = c.index;
       titleEl.textContent = c.title;
       bodyEl.textContent = c.body;
+      titleEl.classList.remove('anim-rise');
+      bodyEl.classList.remove('anim-rise');
+      void titleEl.offsetWidth;
+      titleEl.classList.add('anim-rise');
+      bodyEl.classList.add('anim-rise');
       pillsEl.innerHTML = c.pills.map((p) => `<span class="stage-pill">${p}</span>`).join('');
       btns.forEach((b, bi) => b.classList.toggle('active', bi === i));
+
+      // Move floating architectural pieces per chapter
+      const g1 = document.getElementById('geo-1');
+      const g2 = document.getElementById('geo-2');
+      const g3 = document.getElementById('geo-3');
+      const g4 = document.getElementById('geo-4');
+      if (g1) g1.style.transform = `translate(${i * 18}px, ${-i * 14}px) rotate(${18 + i * 25}deg)`;
+      if (g2) g2.style.transform = `translate(${-i * 22}px, ${i * 12}px) rotate(${-24 - i * 18}deg)`;
+      if (g3) g3.style.transform = `translate(${i * 14}px, ${i * 18}px) rotate(${35 + i * 30}deg)`;
+      if (g4) g4.style.transform = `translate(${-i * 16}px, ${-i * 16}px) rotate(${-14 + i * 22}deg)`;
     }
 
     btns.forEach((b) => {
