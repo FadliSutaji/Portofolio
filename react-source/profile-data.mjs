@@ -1,8 +1,10 @@
+export const profileBio = 'Mahasiswa Sarjana Terapan (D4) Teknologi Rekayasa Internet / Bachelor of Applied Science in Internet Engineering UGM dengan fokus pada jaringan komputer dan administrasi server Linux. Memiliki pengalaman praktikum dan proyek dalam konfigurasi jaringan (BGP, OSPF, VLAN, Dual-ISP Failover) pada perangkat MikroTik dan Cisco, serta mengelola deployment layanan berbasis server Linux dan Docker.';
+
 export const education = {
   name: 'Universitas Gadjah Mada',
   degree: 'D4 Teknologi Rekayasa Internet',
   period: 'Agustus 2024–sekarang',
-  focus: 'Jaringan, administrasi sistem, cloud, dan IoT'
+  focus: 'Network Engineering, System Administration, Cloud Computing, Internet of Things'
 };
 
 export const skills = [

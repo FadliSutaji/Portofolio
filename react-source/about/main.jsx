@@ -1,6 +1,6 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {education,skills,credentials} from '../profile-data.mjs';
+import {education,profileBio,skills,credentials} from '../profile-data.mjs';
 import {events,featuredEvent} from '../event-data.mjs';
 import {aboutChapters} from './story.mjs';
 import {mountStudio} from './studio.js';
@@ -59,7 +59,7 @@ function App(){
        <div className="studio-story">
          <p className="chapter-label"><i/> Tentang saya</p>
          <h1>Fadli Sutaji<br/>Muidita<span>.</span></h1>
-         <p className="studio-deck">Saya mempelajari cara perangkat, jaringan, dan infrastruktur bekerja sebagai satu sistem.</p>
+         <p>{profileBio}</p>
          <p>Di portofolio ini, satu sinyal menghubungkan eksperimen ESP32, praktik jaringan, dan pemantauan server. Di baliknya ada kebiasaan yang saya bawa ke ruang kuliah dan kepanitiaan: menelusuri apa yang terjadi sebelum sebuah sistem bisa dioperasikan.</p>
          <a className="hero-action" href="#pendidikan" onClick={e=>follow(e,'pendidikan')}>Baca perjalanan <span>↓</span></a>
        </div>

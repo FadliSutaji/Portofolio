@@ -3,14 +3,14 @@ import { createRoot } from 'react-dom/client';
 import Film from './Film.jsx';
 import {chapters, storyEnd, scrollLength} from './story.mjs';
 import {events,featuredEvent} from './event-data.mjs';
-import {education,skills,credentials} from './profile-data.mjs';
+import {education,profileBio,skills,credentials} from './profile-data.mjs';
 import './film.css';
 import EventExperience from './EventExperience.jsx';
 
 const projects=[
   {
     id:'signal', asset:'weldguard', title:'WeldGuard', field:'Industrial IoT',
-    description:'Sistem pengenalan helm dan sarung tangan dari kamera untuk mengendalikan relay melalui ESP32.',
+    description:'WeldGuard adalah sistem proteksi keselamatan kerja industri berbasis Edge Computing, Computer Vision (YOLOv8), dan Internet of Things (IoT) yang dirancang untuk mencegah kecelakaan fatal pada operator pengelasan. Sistem menggunakan hardware relay interlock untuk memutus arus mesin las jika operator tidak memakai helm las dan sarung tangan pelindung.',
     context:'Bagaimana hasil pengenalan APD bisa menjadi keputusan di perangkat?',
     method:'Kamera dan model visi komputer mengenali kondisi APD. Hasilnya dikirim ke ESP32 untuk mengatur relay.',
     evidence:'Diagram blok menunjukkan hubungan kamera, pemrosesan, dan relay.',
@@ -20,7 +20,7 @@ const projects=[
   },
   {
     id:'network', asset:'infra', title:'IT Infrastructure Lab', field:'Network engineering',
-    description:'Eksperimen MikroTik untuk melihat bagaimana trafik berpindah saat koneksi ISP utama terputus.',
+    description:'Dokumentasi laboratorium, topologi, dan implementasi jaringan komputer tingkat enterprise (Routing, Switching, High Availability, Link Aggregation, Tunneling, Bandwidth Management, Security Hardening & Stateful Firewall) berbasis MikroTik RouterOS dan Cisco IOS.',
     context:'Satu jalur ISP menjadi titik kegagalan apabila koneksi itu putus.',
     method:'Konfigurasi dua jalur WAN di MikroTik dan uji putusnya jalur primer untuk memeriksa pengalihan trafik.',
     evidence:'Topologi Lab 03 memperlihatkan kedua jalur. Repositori memuat langkah dan pengujian failover.',
@@ -30,7 +30,7 @@ const projects=[
   },
   {
     id:'telemetry', asset:'netpulse', title:'NetPulse', field:'Cloud & backend',
-    description:'Pemantauan metrik dan heartbeat VPS. Saya berperan sebagai Project Lead dan Core Backend.',
+    description:'NetPulse memantau CPU, RAM, dan heartbeat server. Dashboard menampilkan riwayat metrik dan alert. Admin bisa mendaftarkan VM dan membuka Terminal SSH dari browser.',
     context:'Beberapa server perlu dipantau dari satu tempat agar status layanan mudah dibaca.',
     method:'Backend mengumpulkan heartbeat dan metrik server, kemudian menampilkannya pada dashboard.',
     evidence:'Tangkapan dashboard memperlihatkan contoh status server dan ringkasan metrik.',
@@ -159,7 +159,7 @@ function App() {
 
         <Chapter className="opening-panel">
           <p className="chapter-label"><i/> Atelier IoT</p>
-          <h1>Dari sensor<br/>ke server<span>.</span></h1>
+          <h1>Hi, I’m Fadli<span>.</span></h1>
           <p className="opening-person">Fadli Sutaji Muidita</p>
           <p>Portofolio rekayasa IoT, jaringan, dan infrastruktur.</p>
           <a className="hero-action" href="#about">Jelajahi Atelier <span aria-hidden="true">↓</span></a>
@@ -168,8 +168,7 @@ function App() {
         <Chapter className="profile-panel">
           <p className="chapter-label"><i/> About Me</p>
           <h2>Fadli Sutaji<br/>Muidita.</h2>
-          <p>Saya mahasiswa Teknologi Rekayasa Internet di UGM. Saya menaruh perhatian pada titik pertemuan antara perangkat, jaringan, dan infrastruktur yang menjalankannya.</p>
-          <p>Dari eksperimen failover sampai produksi acara, saya menikmati pekerjaan yang mengubah rencana teknis menjadi sistem yang bisa dioperasikan.</p>
+          <p>{profileBio}</p>
           <a className="text-link" href="./about/">Baca profil lengkap <span aria-hidden="true">↗</span></a>
         </Chapter>
 
@@ -191,22 +190,22 @@ function App() {
 
         <Chapter>
           <p className="chapter-label"><i/> Dari perangkat</p>
-          <h2>Ketika kamera<br/>memberi sinyal.</h2>
-          <p>Di WeldGuard, hasil deteksi APD mengatur relay melalui ESP32. Board yang terbuka memperlihatkan komponen di balik keputusan itu.</p>
+          <h2>{projects[0].title}</h2>
+          <p>{projects[0].description}</p>
           <ProjectLink project={projects[0]} onOpen={openCase}/>
         </Chapter>
 
         <Chapter side="right">
           <p className="chapter-label"><i/> Lewat jaringan</p>
-          <h2>Saat satu<br/>jalur putus.</h2>
-          <p>Rak mempertemukan dua jalur WAN. Di lab MikroTik, saya memutus jalur utama untuk menguji apakah trafik berpindah ke cadangan.</p>
+          <h2>{projects[1].title}</h2>
+          <p>{projects[1].description}</p>
           <ProjectLink project={projects[1]} onOpen={openCase}/>
         </Chapter>
 
         <Chapter>
           <p className="chapter-label"><i/> Sampai ke backend</p>
-          <h2>Server punya<br/>detak.</h2>
-          <p>NetPulse mengumpulkan heartbeat dan metrik VPS. Sinyal yang sama kini bisa dibaca sebagai kondisi layanan.</p>
+          <h2>{projects[2].title}</h2>
+          <p>{projects[2].description}</p>
           <ProjectLink project={projects[2]} onOpen={openCase}/>
         </Chapter>
 

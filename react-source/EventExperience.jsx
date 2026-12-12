@@ -37,7 +37,7 @@ export default function EventExperience({selected,onSelect}) {
       </div></div>
       {event.gallery?.length>0 && <button className="event-open-gallery" onClick={openGallery}>
         <img src={'assets/events/'+event.gallery[0].file} alt="" />
-        <span><strong>Lihat dokumentasi</strong><small>{event.gallery.length} artefak produksi</small></span>
+        <span><strong>Lihat dokumentasi</strong><small>{event.gallery.length} foto</small></span>
         <span aria-hidden="true">↗</span>
       </button>}
     </div>
@@ -69,7 +69,7 @@ export default function EventExperience({selected,onSelect}) {
           <img src={'assets/events/'+artifact.file} alt={artifact.caption}/>
           <figcaption><strong>{artifact.label}</strong>{artifact.caption}</figcaption>
         </figure>}
-        {(event.gallery?.length??0)>1 && <div className="event-gallery-tabs" role="group" aria-label="Pilih artefak">
+        {(event.gallery?.length??0)>1 && <div className="event-gallery-tabs" role="group" aria-label="Pilih foto">
           {event.gallery.map((item,i)=><button key={item.file} aria-pressed={artifactIndex===i} onClick={()=>setArtifactIndex(i)}>{item.label}</button>)}
         </div>}
       </article>
