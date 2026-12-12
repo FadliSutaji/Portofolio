@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import {fileURLToPath} from 'node:url';
 
 export default defineConfig({
   plugins: [react()],
@@ -7,6 +8,12 @@ export default defineConfig({
   build: {
     outDir: '../',
     emptyOutDir: false,
-    assetsDir: 'assets'
+    assetsDir: 'assets',
+    rolldownOptions:{
+      input:{
+        home:fileURLToPath(new URL('./index.html',import.meta.url)),
+        about:fileURLToPath(new URL('./about/index.html',import.meta.url))
+      }
+    }
   }
 });
