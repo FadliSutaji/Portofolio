@@ -1,0 +1,36 @@
+.studio-canvas,.studio-shade {position:fixed;inset:0;pointer-events:none}
+.studio-canvas {background:radial-gradient(ellipse at 69% 49%,#46547e 0%,#202a45 38%,#14192f 80%)}
+.studio-canvas canvas {width:100%;height:100%;display:block}
+.studio-shade {background:linear-gradient(90deg,#0d142bee 0%,#101728ba 29%,#10172d33 62%,transparent 82%),linear-gradient(0deg,#0d142be8,transparent 17%);z-index:1}
+.studio-header,.studio-rail {position:fixed;z-index:5}
+.studio-rail {background:#11182ee8;--film-progress:var(--about-progress,0)}
+.studio-rail .film-steps {grid-template-columns:repeat(5,minmax(0,1fr))}
+.studio-journal {isolation:auto}
+.studio-chapter {min-height:100svh;display:grid;align-items:center;position:relative;padding:116px 5.3vw 105px;z-index:2;pointer-events:none}
+.studio-story {width:min(49vw,730px);position:relative;pointer-events:auto}
+.studio-story :is(a,button) {pointer-events:auto}
+.studio-story .chapter-label {margin:0 0 23px}
+.studio-story :is(h1,h2) {font-weight:630;font-size:clamp(55px,6.3vw,123px);line-height:.89;letter-spacing:-.08em;margin:0 0 22px;text-wrap:balance}
+.studio-story h1 span {color:var(--ice)}
+.studio-story h2 {font-size:clamp(49px,5.1vw,103px)}
+.studio-story p:not(.chapter-label) {color:#d6def2;max-width:53ch;margin:13px 0;font-size:clamp(14px,1.1vw,21px)}
+.studio-story p.studio-deck {font-weight:620;color:#e8eaff;max-width:43ch}
+.studio-story .hero-action {margin-top:12px}
+.studio-readout {padding-left:16px;border-left:1px solid var(--rule);max-width:620px}
+.studio-readout h3 {color:var(--ice);margin:12px 0 5px}
+.studio-readout p {margin:4px 0 12px!important}
+.studio-credentials,.studio-roles {padding:0;margin:20px 0;list-style:none;max-width:630px}
+.studio-credentials li {display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding:8px 1px;gap:10px}
+.studio-credentials li:last-child {border-bottom:1px solid var(--rule)}
+.studio-credentials li a {padding:2px 7px;color:var(--ice)}
+.studio-credentials strong,.studio-credentials small,.studio-roles span {display:block}
+.studio-credentials small,.studio-roles span {color:#aebce1}
+.studio-roles li {border-top:1px solid var(--rule);padding:8px 0}
+.studio-roles span {font:12px/1.5 var(--mono)}
+.studio-roles p {font-size:14px!important;margin:4px 0!important}
+.studio-roles+div .hero-action {margin:0}
+@media(max-height:820px){
+ .studio-chapter {padding-top:87px;padding-bottom:77px}
+ .studio-story :is(h1,h2) {font-size:min(10.5vh,6vw)}
+ .studio-story .chapter-label {margin-bottom:12px}
+}

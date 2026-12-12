@@ -1,15 +1,19 @@
 # Portofolio Fadli Sutaji Muidita
 
-Portofolio interaktif untuk proyek IoT, jaringan, dan infrastruktur cloud.
+Portofolio desktop interaktif untuk proyek IoT, jaringan, dan infrastruktur. Source Home ada di `react-source/` dan source About di `react-source/about/`. Keduanya dibangun oleh satu build Vite.
 
-Buka `index.html` langsung di browser. Folder `assets/` berisi model GLB dan gambar proyek. Sumber React ada di `react-source/`, dan scene Blender ada di `blender/`.
+Bangun Home dan About dengan:
 
-Untuk membangun ulang dari sumber:
-
-```sh
-cd react-source
-npm ci
+```powershell
+Set-Location react-source
 node build.mjs
 ```
 
-Build memperbarui `index.html` di root repositori.
+Jalankan preview dari root workspace:
+
+```powershell
+python -m http.server 8424 --bind 127.0.0.1
+```
+
+Buka http://127.0.0.1:8424/. Lihat ART-DIRECTION.md untuk alur visual dan evidence/cinematic untuk bukti QA.
+
