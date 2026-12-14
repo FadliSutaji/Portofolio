@@ -1,3 +1,5 @@
+import {aboutPortraitShot, applyStageCamera, compactLayout, stageFraming} from '../responsive-stage.mjs';
+import {adaptiveRenderScale} from '../render-scale.mjs';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -134,27 +136,48 @@ export function mountStudio(host){
  host.append(renderer.domElement);
  host.dataset.webgl='ready';
  let frame=0, last=performance.now(), time=0, shadowTime=-1;
+ const compact=matchMedia(compactLayout);
+ let budget=adaptiveRenderScale(compact.matches), scale=1, lastDraw=-Infinity;
+ const aim=new T.Vector3(),eye=new T.Vector3();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const anchors=aboutChapters.map(({id})=>document.getElementById(id));
  function resize(){
+   lastDraw=-Infinity;
    renderer.setSize(host.clientWidth,host.clientHeight,false);
    camera.aspect=host.clientWidth/Math.max(1,host.clientHeight); camera.updateProjectionMatrix();
  }
+ function syncLayout(){
+   scale=1;budget=adaptiveRenderScale(compact.matches);
+   renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));resize();lastDraw=-Infinity;
+ }
+ compact.addEventListener('change',syncLayout);
  const observer=new ResizeObserver(resize);observer.observe(host);resize();
  function draw(now){
    const workStart=profile?performance.now():0;
    const y=scrollY;
    let i=0;while(i<anchors.length-2&&anchors[i+1].offsetTop<y)i++;
    const target=i+Math.min(1,Math.max(0,(y-anchors[i].offsetTop)/(anchors[i+1].offsetTop-anchors[i].offsetTop)));
-   const dt=Math.min(.06,(now-last)/1000);last=now;
+   const interval=now-last;
+   const dt=Math.min(.06,interval/1000);last=now;
    const activeIndex=anchors.findLastIndex(node=>node.offsetTop<=y+innerHeight*.46);
    const delta=target-time;
    time=reduced.matches?Math.max(0,activeIndex):Math.abs(delta)>1.7||Math.abs(delta)<.0001?target:time+delta*(1-Math.exp(-dt*10));
    const p=aboutPose(time);
-   camera.position.fromArray(p.eye);camera.lookAt(...p.aim);camera.fov=p.fov;camera.updateProjectionMatrix();
+   let framing=stageFraming(host.clientWidth,host.clientHeight,compact.matches);
+   aim.fromArray(p.aim);
+   if(framing.lift){
+     framing=aboutPortraitShot(time);
+     aim.x=framing.x;
+   }
+   applyStageCamera(camera,eye.fromArray(p.eye),aim,p.fov,framing);
    lamp.position.set(1,7,p.aim[2]+4);lamp.target.position.set(3,0,p.aim[2]);
    packet.position.copy(route.getPointAt((time*.18+(reduced.matches||profile?.config.freeze?0:now*.000085))%1));
-   if(!document.hidden){
+   if(!document.hidden && (!reduced.matches || shadowTime!==time || lastDraw===-Infinity)){
+     if(compact.matches && !reduced.matches && !profile?.config.probe && !profile?.config.freeze){
+       const next=budget.sample(interval);
+       if(next){scale=next;renderer.setPixelRatio(Math.min(devicePixelRatio,1.25)*scale);}
+     }
+     lastDraw=now;
      renderer.shadowMap.needsUpdate ||= shadowTime!==time;
      shadowTime=time;
      profile?.begin();renderer.render(world,camera);profile?.end(now,workStart);
@@ -163,7 +186,7 @@ export function mountStudio(host){
  }
  frame=requestAnimationFrame(draw);
  return ()=>{
-   cancelAnimationFrame(frame);observer.disconnect();
+   cancelAnimationFrame(frame);observer.disconnect();compact.removeEventListener('change',syncLayout);
    const shapes=new Set(),materials=new Set();
    world.traverse(n=>{if(n.isInstancedMesh)n.dispose();if(n.geometry)shapes.add(n.geometry);if(n.material)materials.add(n.material);});
    for(const shape of shapes)shape.dispose();

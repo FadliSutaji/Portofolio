@@ -1,5 +1,6 @@
-import React,{useRef,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {events,featuredEvent,stepEvent} from './event-data.mjs';
+import {compactLayout,revealInRail} from './responsive-stage.mjs';
 import './event.css';
 
 export default function EventExperience({selected,onSelect}) {
@@ -8,6 +9,9 @@ export default function EventExperience({selected,onSelect}) {
   const [artifactIndex,setArtifactIndex]=useState(0);
   const event=events[selected];
   const artifact=event.gallery?.[artifactIndex];
+  useEffect(()=>{
+    if(matchMedia(compactLayout).matches)revealInRail(selectButtons.current[selected]);
+  },[selected]);
   const chooseRelative=delta=>onSelect(stepEvent(selected,delta));
   const openGallery=()=>{
     setArtifactIndex(0);

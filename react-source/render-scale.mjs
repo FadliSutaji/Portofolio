@@ -1,7 +1,7 @@
-// Change at most twice per visit. Keep CSS pixels, interaction coordinates and
-// the WebGL features intact. Long pauses and warmup are not performance votes.
-export function adaptiveRenderScale(){
-  const levels=[1,.90,.85];
+// Decrease monotonically within each layout session. Keep CSS pixels,
+// interaction coordinates and WebGL features intact. Long pauses and warmup are not performance votes.
+export function adaptiveRenderScale(compact=false){
+  const levels=compact?[1,.90,.80,.70]:[1,.90,.85];
   let level=0, warmup=20, windowSize=0, missed=0, slowWindows=0;
   return {
     sample(interval){
