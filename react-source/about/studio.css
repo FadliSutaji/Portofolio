@@ -34,3 +34,19 @@
  .studio-story :is(h1,h2) {font-size:min(10.5vh,6vw)}
  .studio-story .chapter-label {margin-bottom:12px}
 }
+
+@media (max-width:900px), (pointer:coarse) and (max-width:1100px) {
+  .studio-header,.studio-rail {position:fixed}
+  .studio-shade {background:linear-gradient(180deg,#10152955,transparent 18%,transparent 32%,#10172df2 62%,#10172d)}
+  .studio-chapter {min-height:100svh;align-items:end;padding:clamp(215px,40svh,560px) var(--compact-inline) calc(var(--compact-bottom) + 19px)}
+  .studio-story {width:100%}
+  .studio-story :is(h1,h2) {font-size:clamp(37px,8vw,78px);margin-bottom:13px}
+  .studio-story p:not(.chapter-label) {font-size:clamp(15px,2.5vw,19px)}
+  .studio-story :is(.text-link,.hero-action),.studio-credentials li a {min-height:44px}
+  .studio-credentials li a {display:grid;place-items:center;min-width:44px}
+}
+@media (max-width:900px) and (max-height:520px) and (orientation:landscape), (pointer:coarse) and (max-width:1100px) and (max-height:520px) and (orientation:landscape) {
+  .studio-shade {background:linear-gradient(90deg,#10152cef,transparent)}
+  .studio-chapter {align-items:center;padding-top:calc(var(--compact-top) + 8px)}
+  .studio-story {width:min(62vw,600px)}
+}

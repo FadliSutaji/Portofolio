@@ -8,8 +8,9 @@ import { buildWorld } from './film-world.js';
 import {shotAt} from './film-timeline.js';
 import {renderProfile} from './render-profile.js';
 import {createBloomPass,createBloomOutput} from './bloom-pass.js';
+import {applyStageCamera, compactLayout, revealInRail, stageFraming} from './responsive-stage.mjs';
 import {adaptiveRenderScale} from './render-scale.mjs';
-import {clamp, chapters, storyEnd as end, chapterAt, titleWeight, venueWeight} from './story.mjs';
+import {clamp, range, chapters, storyEnd as end, chapterAt, titleWeight, venueWeight} from './story.mjs';
 
 export default function Film({track, onInspect, selectedEvent, onEventSelect}) {
   const mount=useRef(null);
@@ -27,13 +28,14 @@ export default function Film({track, onInspect, selectedEvent, onEventSelect}) {
     const ray=new T.Raycaster();
     const aim=new T.Vector3();
     const shot={eye:new T.Vector3(),aim:new T.Vector3(),sky:new T.Color()};
-    const budget=adaptiveRenderScale();
-    const nativeRatio=Math.min(devicePixelRatio,1.5);
+    const compact=matchMedia(compactLayout);
+    let budget=adaptiveRenderScale(compact.matches), scale=1;
+    const nativeRatio=()=>Math.min(devicePixelRatio,compact.matches?1.25:1.5);
     let renderer, stage, composer, bloom, output, profile;
     const camera=new T.PerspectiveCamera(40,1,.12,100);
     try {
       renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-      renderer.setPixelRatio(nativeRatio);
+      renderer.setPixelRatio(nativeRatio());
       renderer.toneMapping=T.ACESFilmicToneMapping;
       renderer.shadowMap.enabled=true;
       renderer.shadowMap.type=T.PCFShadowMap;
@@ -66,16 +68,25 @@ export default function Film({track, onInspect, selectedEvent, onEventSelect}) {
     }
     let current=readTime(), frame=0, previousTime=0, displayed=-1, elapsed=0;
     let nextHover=0, isDirty=true, hovering=false, lastX=0,lastY=0;
-    let lastRendered=-1, lastDraw=0, lastEvent=-1, shadowTime=-1;
+    let previousPanelTime=-1, width=0, height=0;
+    const panelWeights=new Array(panels.length);
+    let lastRendered=-1, lastDraw=0, lastEvent=-1, shadowTime=-1, lastShadow=-Infinity;
     const shadowAim=new T.Vector3(Infinity,Infinity,Infinity);
     const resize=()=>{
       const {clientWidth:w,clientHeight:h}=host;
+      width=w;height=h;
       renderer?.setSize(w,h,false);
       composer?.setSize(w,h);
       camera.aspect=w/Math.max(1,h);
       camera.updateProjectionMatrix();
       lastDraw=0;
     };
+    function syncLayout(){
+      scale=1; budget=adaptiveRenderScale(compact.matches);
+      renderer?.setPixelRatio(nativeRatio()); composer?.setPixelRatio(nativeRatio());
+      resize();
+    }
+    compact.addEventListener('change',syncLayout);
     resize();
     const observer=new ResizeObserver(resize);
     observer.observe(host);
@@ -90,7 +101,7 @@ export default function Film({track, onInspect, selectedEvent, onEventSelect}) {
       const hit=ray.intersectObjects(inVenue?stage.venue.markers:stage.targets,false)[0]?.object.userData.target;
       return hit?{id:hit,inVenue}:null;
     }
-    const move=event=>{lastX=event.clientX;lastY=event.clientY;isDirty=true;hovering=true;};
+    const move=event=>{if(event.pointerType==='touch')return;lastX=event.clientX;lastY=event.clientY;isDirty=true;hovering=true;};
     const leave=()=>{host.classList.remove('can-inspect');isDirty=false;hovering=false;};
     const click=pointerEvent=>{
       const hit=pick(pointerEvent.clientX,pointerEvent.clientY);
@@ -116,20 +127,27 @@ export default function Film({track, onInspect, selectedEvent, onEventSelect}) {
         root.dataset.active=String(active);
         steps.forEach((step,i)=> i===active ? step.setAttribute('aria-current','step') : step.removeAttribute('aria-current'));
         labels.forEach(label=>{label.textContent=String(active+1).padStart(2,'0');});
+        if(compact.matches)revealInRail(steps[active]);
         displayed=active;
       }
-      root.style.setProperty('--film-progress', current/end);
-      for (const [i,panel] of panels.entries()) {
-        const weight=titleWeight(current,i);
-        panel.style.setProperty('--weight',weight.toFixed(3));
-        panel.inert=weight<.18;
+      if(previousPanelTime!==current){
+        root.style.setProperty('--film-progress',current/end);
+        panels.forEach((panel,i)=>{
+          const weight=titleWeight(current,i).toFixed(3);
+          if(weight===panelWeights[i])return;
+          panelWeights[i]=weight;
+          panel.style.setProperty('--weight',weight);
+          if(panel.inert!==(weight<.18))panel.inert=weight<.18;
+        });
+        previousPanelTime=current;
       }
       const index=event.current.selectedEvent;
       if(renderer && inView && !document.hidden && (!reduce.matches || current!==lastRendered || !lastDraw || index!==lastEvent)) {
         if(!reduce.matches && !profile?.config.probe && !profile?.config.freeze){
-          const scale=budget.sample(interval);
-          if(scale){
-            const ratio=nativeRatio*scale;
+          const nextScale=budget.sample(interval);
+          if(nextScale){
+            scale=nextScale;
+            const ratio=nativeRatio()*scale;
             renderer.setPixelRatio(ratio);
             composer.setPixelRatio(ratio);
           }
@@ -139,13 +157,20 @@ export default function Film({track, onInspect, selectedEvent, onEventSelect}) {
         const t=reduce.matches?chapters[active].target:current;
         shotAt(t,shot);
         stage.venue.steer(t,ambient,dt,index,reduce.matches,shot);
-        camera.position.copy(shot.eye);
-        camera.lookAt(aim.copy(shot.aim));
-        camera.fov=shot.fov;
-        camera.updateProjectionMatrix();
+        const framing=stageFraming(width,height,compact.matches,venueWeight(t));
+        aim.copy(shot.aim);
+        if(framing.lift){
+          const bench=1-range(t,4.12,4.72);
+          const rack=range(t,4.38,5.02)*(1-range(t,5.42,5.92));
+          const monitor=range(t,5.45,5.98)*(1-range(t,6.85,7.5));
+          const closing=range(t,9.08,9.94);
+          aim.x+=(2.35-aim.x)*bench+(-1.76-aim.x)*rack+(2.75-aim.x)*monitor+(3.15-aim.x)*closing;
+        }
+        applyStageCamera(camera,shot.eye,aim,shot.fov,framing);
         camera.updateMatrixWorld();
         stage.animate(t,ambient,shot);
-        if(shadowTime!==t || shadowAim.distanceToSquared(shot.aim)>.000009){
+        if((shadowTime!==t || shadowAim.distanceToSquared(shot.aim)>.000009) && (!compact.matches || scale>.8 || now-lastShadow>32)){
+          lastShadow=now;
           renderer.shadowMap.needsUpdate=true;
           shadowTime=t;
           shadowAim.copy(shot.aim);
@@ -169,6 +194,7 @@ export default function Film({track, onInspect, selectedEvent, onEventSelect}) {
     return ()=>{
       cancelAnimationFrame(frame);
       observer.disconnect();
+      compact.removeEventListener('change',syncLayout);
       host.removeEventListener('pointermove',move);
       host.removeEventListener('pointerleave',leave);
       host.removeEventListener('click',click);

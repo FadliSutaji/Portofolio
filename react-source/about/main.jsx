@@ -3,12 +3,13 @@ import {createRoot} from 'react-dom/client';
 import {education,profileBio,skills,credentials} from '../profile-data.mjs';
 import {events,featuredEvent} from '../event-data.mjs';
 import {aboutChapters} from './story.mjs';
+import {compactLayout,revealInRail} from '../responsive-stage.mjs';
 import {mountStudio} from './studio.js';
 import '../film.css';
 import './studio.css';
 
 function App(){
- const host=useRef(null);
+ const host=useRef(null), rail=useRef(null);
  const [active,setActive]=useState(0);
  const [skill,setSkill]=useState(0);
  const [expanded,setExpanded]=useState(false);
@@ -38,6 +39,9 @@ function App(){
    update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
    return ()=>{cleanup?.();window.removeEventListener('scroll',update);window.removeEventListener('resize',update);};
  },[]);
+ useEffect(()=>{
+   if(matchMedia(compactLayout).matches)revealInRail(rail.current?.children[active]);
+ },[active]);
  const follow=(e,id)=>{
    if(e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
    e.preventDefault();
@@ -111,7 +115,7 @@ function App(){
    </main>
    <nav className="film-rail studio-rail" aria-label="Bab About">
      <span className="rail-index"><b>{String(active+1).padStart(2,'0')}</b> / 05</span>
-     <div className="film-steps">{aboutChapters.map((ch,i)=><a className="film-step" key={ch.id} href={'#'+ch.id} aria-current={active===i?'step':undefined} onClick={e=>follow(e,ch.id)}>{ch.label}</a>)}</div>
+     <div className="film-steps" ref={rail}>{aboutChapters.map((ch,i)=><a className="film-step" key={ch.id} href={'#'+ch.id} aria-current={active===i?'step':undefined} onClick={e=>follow(e,ch.id)}>{ch.label}</a>)}</div>
      <a className="rail-top" href="#perkenalan" onClick={e=>follow(e,'perkenalan')} aria-label="Kembali ke awal">↑</a>
      <div className="film-progress" aria-hidden="true"><i/></div>
    </nav>

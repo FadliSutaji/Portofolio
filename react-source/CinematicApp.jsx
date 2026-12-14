@@ -147,8 +147,8 @@ function App() {
     dialog.current.scrollTop=0;
   };
   return <>
-    <main className="film-track" ref={track} style={{'--film-height': (scrollLength+100)+'svh'}} data-active="0" onClick={moveToChapter}>
-      {chapters.map(chapter=><span className="film-anchor" key={chapter.id} id={chapter.id} style={{top:`${(chapter.target/storyEnd)*scrollLength}svh`}} />)}
+    <main className="film-track" ref={track} style={{'--film-height': 'calc(100svh + '+scrollLength+' * var(--chapter-unit, 1svh))'}} data-active="0" onClick={moveToChapter}>
+      {chapters.map(chapter=><span className="film-anchor" key={chapter.id} id={chapter.id} style={{top:`calc(${(chapter.target/storyEnd)*scrollLength} * var(--chapter-unit, 1svh))`}} />)}
       <div className="film-viewport">
         <Film track={track} onInspect={openCase} selectedEvent={eventIndex} onEventSelect={selectEventById} />
         <div className="film-vignette" aria-hidden="true" />
