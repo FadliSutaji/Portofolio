@@ -8,7 +8,7 @@ import { buildWorld } from './film-world.js';
 import {shotAt} from './film-timeline.js';
 import {renderProfile} from './render-profile.js';
 import {createBloomPass,createBloomOutput} from './bloom-pass.js';
-import {applyStageCamera, compactLayout, revealInRail, stageFraming} from './responsive-stage.mjs';
+import {applyStageCamera, compactLayout, portraitShot, revealInRail, stageFraming} from './responsive-stage.mjs';
 import {adaptiveRenderScale} from './render-scale.mjs';
 import {clamp, range, chapters, storyEnd as end, chapterAt, titleWeight, venueWeight} from './story.mjs';
 
@@ -157,14 +157,19 @@ export default function Film({track, onInspect, selectedEvent, onEventSelect}) {
         const t=reduce.matches?chapters[active].target:current;
         shotAt(t,shot);
         stage.venue.steer(t,ambient,dt,index,reduce.matches,shot);
-        const framing=stageFraming(width,height,compact.matches,venueWeight(t));
+        let framing=stageFraming(width,height,compact.matches,venueWeight(t));
         aim.copy(shot.aim);
         if(framing.lift){
-          const bench=1-range(t,4.12,4.72);
-          const rack=range(t,4.38,5.02)*(1-range(t,5.42,5.92));
-          const monitor=range(t,5.45,5.98)*(1-range(t,6.85,7.5));
-          const closing=range(t,9.08,9.94);
-          aim.x+=(2.35-aim.x)*bench+(-1.76-aim.x)*rack+(2.75-aim.x)*monitor+(3.15-aim.x)*closing;
+          const portrait=portraitShot(t);
+          const baselineAim=shot.aim.x+(2.35-shot.aim.x)*(1-range(t,4.12,4.72))+(3.15-shot.aim.x)*range(t,9.08,9.94);
+          const baselineWeight=(1-range(t,.35,1.0))+range(t,9.0,9.8);
+          const blend=Math.min(1,baselineWeight);
+          aim.x=portrait.x+(baselineAim-portrait.x)*blend;
+          framing={
+            distance:portrait.distance+(framing.distance-portrait.distance)*blend,
+            lift:portrait.lift+(framing.lift-portrait.lift)*blend,
+            widen:portrait.widen+(framing.widen-portrait.widen)*blend,
+          };
         }
         applyStageCamera(camera,shot.eye,aim,shot.fov,framing);
         camera.updateMatrixWorld();

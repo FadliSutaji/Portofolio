@@ -1,4 +1,4 @@
-import {applyStageCamera, compactLayout, stageFraming} from '../responsive-stage.mjs';
+import {aboutPortraitShot, applyStageCamera, compactLayout, stageFraming} from '../responsive-stage.mjs';
 import {adaptiveRenderScale} from '../render-scale.mjs';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -163,9 +163,12 @@ export function mountStudio(host){
    const delta=target-time;
    time=reduced.matches?Math.max(0,activeIndex):Math.abs(delta)>1.7||Math.abs(delta)<.0001?target:time+delta*(1-Math.exp(-dt*10));
    const p=aboutPose(time);
-   const framing=stageFraming(host.clientWidth,host.clientHeight,compact.matches);
+   let framing=stageFraming(host.clientWidth,host.clientHeight,compact.matches);
    aim.fromArray(p.aim);
-   if(framing.lift)aim.x=3.05;
+   if(framing.lift){
+     framing=aboutPortraitShot(time);
+     aim.x=framing.x;
+   }
    applyStageCamera(camera,eye.fromArray(p.eye),aim,p.fov,framing);
    lamp.position.set(1,7,p.aim[2]+4);lamp.target.position.set(3,0,p.aim[2]);
    packet.position.copy(route.getPointAt((time*.18+(reduced.matches||profile?.config.freeze?0:now*.000085))%1));
